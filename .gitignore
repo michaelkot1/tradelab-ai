@@ -1,1 +1,8 @@
 .env
+data/external/
+lake/raw/
+__pycache__/
+*.py[cod]
+.venv/
+*.log
+.DS_Store

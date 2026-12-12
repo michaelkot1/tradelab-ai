@@ -1,0 +1,412 @@
+{
+  "generated_at": "2026-12-10T23:27:52.580991Z",
+  "source_url": "https://huggingface.co/datasets/epinnock/polymarket-nba",
+  "revision": "a093af1820a6050f6d9c02f0282b56ca52b9acad",
+  "license": "cc-by-4.0",
+  "snapshot_date": "2026-10-08",
+  "source_totals": {
+    "events": 3673,
+    "markets": 66056,
+    "prices": 82904046,
+    "trades": 10052314
+  },
+  "database_totals": {
+    "events": 3673,
+    "markets": 66056,
+    "prices": 82904046,
+    "trades": 10052314
+  },
+  "totals_match": true,
+  "file_counts_match": true,
+  "checksum_mismatches": [],
+  "groups_match": true,
+  "timestamp_ranges_match": true,
+  "null_counts_match": true,
+  "referential_counts_match": true,
+  "token_consistency_match": true,
+  "duplicate_counts_match": true,
+  "files": [
+    {
+      "source_filename": "data/events.parquet",
+      "dataset_group": "events",
+      "source_season": null,
+      "source_rows": 3673,
+      "sha256": "0a3090bd195d9653fe9477f72e03deaf47c97a2105bbec108df6de9af36ec4d5",
+      "bytes": 422890,
+      "database_rows": 3673,
+      "match": true
+    },
+    {
+      "source_filename": "data/markets.parquet",
+      "dataset_group": "markets",
+      "source_season": null,
+      "source_rows": 66056,
+      "sha256": "e899af06d13bbc5fe37961b9810157c5099a70db8853301961123478748d9b68",
+      "bytes": 20711923,
+      "database_rows": 66056,
+      "match": true
+    },
+    {
+      "source_filename": "data/prices/prices-2023-24.parquet",
+      "dataset_group": "prices",
+      "source_season": "2023-24",
+      "source_rows": 157718,
+      "sha256": "d523b3b6fa2a31278b4ca16c552b8e692e50e4668157aada22cc780a8abf8e05",
+      "bytes": 710640,
+      "database_rows": 157718,
+      "match": true
+    },
+    {
+      "source_filename": "data/prices/prices-2024-25.parquet",
+      "dataset_group": "prices",
+      "source_season": "2024-25",
+      "source_rows": 13105814,
+      "sha256": "da3fc358a4b76afe4e78d0e402202f293e1ca44ed0b764c4964b5cd396f78209",
+      "bytes": 76230851,
+      "database_rows": 13105814,
+      "match": true
+    },
+    {
+      "source_filename": "data/prices/prices-2025-26.parquet",
+      "dataset_group": "prices",
+      "source_season": "2025-26",
+      "source_rows": 69091363,
+      "sha256": "ff01e25b67495c9b289c27eb0111676cdd9d0ca80c9e3567bb2abdf63b5ff9d8",
+      "bytes": 504916872,
+      "database_rows": 69091363,
+      "match": true
+    },
+    {
+      "source_filename": "data/prices/prices-2026-27.parquet",
+      "dataset_group": "prices",
+      "source_season": "2026-27",
+      "source_rows": 515049,
+      "sha256": "6f931f0a0f5437b5ae6a23a55046e54ddde7d524e5f29122dd82ebe1e4fc2809",
+      "bytes": 1546907,
+      "database_rows": 515049,
+      "match": true
+    },
+    {
+      "source_filename": "data/prices/prices-unknown.parquet",
+      "dataset_group": "prices",
+      "source_season": "unknown",
+      "source_rows": 34102,
+      "sha256": "d6ec84000ab80c415b5b0fbc3c40f222a2b5642ac3a87bd9e4f02d19b42bb519",
+      "bytes": 52611,
+      "database_rows": 34102,
+      "match": true
+    },
+    {
+      "source_filename": "data/trades/trades-2023-24.parquet",
+      "dataset_group": "trades",
+      "source_season": "2023-24",
+      "source_rows": 10952,
+      "sha256": "cd954635d9f6231b7bde3afdd6fbfb61c09c0e839faf8df4ae45efdbd715e775",
+      "bytes": 678370,
+      "database_rows": 10952,
+      "match": true
+    },
+    {
+      "source_filename": "data/trades/trades-2024-25.parquet",
+      "dataset_group": "trades",
+      "source_season": "2024-25",
+      "source_rows": 2742965,
+      "sha256": "9319c471a478c06455401a7a28a2a3632880f4826ca6b5373729c7cae9da4d31",
+      "bytes": 154057048,
+      "database_rows": 2742965,
+      "match": true
+    },
+    {
+      "source_filename": "data/trades/trades-2025-26.parquet",
+      "dataset_group": "trades",
+      "source_season": "2025-26",
+      "source_rows": 7244104,
+      "sha256": "04f92dc29fc555e558d231534ef54e7997f27052691fd67f44bba97ef5a69159",
+      "bytes": 381278605,
+      "database_rows": 7244104,
+      "match": true
+    },
+    {
+      "source_filename": "data/trades/trades-2026-27.parquet",
+      "dataset_group": "trades",
+      "source_season": "2026-27",
+      "source_rows": 49814,
+      "sha256": "c47a88413aacec00be5394b6bf383ad14c623b12e60ce786aae96952f8537500",
+      "bytes": 2487387,
+      "database_rows": 49814,
+      "match": true
+    },
+    {
+      "source_filename": "data/trades/trades-unknown.parquet",
+      "dataset_group": "trades",
+      "source_season": "unknown",
+      "source_rows": 4479,
+      "sha256": "b467ebc58fb936929212ea6b24e71a5a3cf1154d5c21689a47c8677f5f4780e1",
+      "bytes": 281044,
+      "database_rows": 4479,
+      "match": true
+    }
+  ],
+  "source_prices_by_season_fidelity": [
+    {
+      "season": "2023-24",
+      "fidelity": "hourly",
+      "rows": 43728
+    },
+    {
+      "season": "2023-24",
+      "fidelity": "minute",
+      "rows": 113990
+    },
+    {
+      "season": "2024-25",
+      "fidelity": "hourly",
+      "rows": 2392374
+    },
+    {
+      "season": "2024-25",
+      "fidelity": "minute",
+      "rows": 10713440
+    },
+    {
+      "season": "2025-26",
+      "fidelity": "hourly",
+      "rows": 5711718
+    },
+    {
+      "season": "2025-26",
+      "fidelity": "minute",
+      "rows": 63379645
+    },
+    {
+      "season": "2026-27",
+      "fidelity": "hourly",
+      "rows": 158930
+    },
+    {
+      "season": "2026-27",
+      "fidelity": "minute",
+      "rows": 356119
+    },
+    {
+      "season": "unknown",
+      "fidelity": "hourly",
+      "rows": 34102
+    }
+  ],
+  "database_prices_by_season_fidelity": [
+    {
+      "season": "2023-24",
+      "fidelity": "hourly",
+      "rows": 43728
+    },
+    {
+      "season": "2023-24",
+      "fidelity": "minute",
+      "rows": 113990
+    },
+    {
+      "season": "2024-25",
+      "fidelity": "hourly",
+      "rows": 2392374
+    },
+    {
+      "season": "2024-25",
+      "fidelity": "minute",
+      "rows": 10713440
+    },
+    {
+      "season": "2025-26",
+      "fidelity": "hourly",
+      "rows": 5711718
+    },
+    {
+      "season": "2025-26",
+      "fidelity": "minute",
+      "rows": 63379645
+    },
+    {
+      "season": "2026-27",
+      "fidelity": "hourly",
+      "rows": 158930
+    },
+    {
+      "season": "2026-27",
+      "fidelity": "minute",
+      "rows": 356119
+    },
+    {
+      "season": "unknown",
+      "fidelity": "hourly",
+      "rows": 34102
+    }
+  ],
+  "source_trades_by_season": [
+    {
+      "season": "2023-24",
+      "rows": 10952
+    },
+    {
+      "season": "2024-25",
+      "rows": 2742965
+    },
+    {
+      "season": "2025-26",
+      "rows": 7244104
+    },
+    {
+      "season": "2026-27",
+      "rows": 49814
+    },
+    {
+      "season": "unknown",
+      "rows": 4479
+    }
+  ],
+  "database_trades_by_season": [
+    {
+      "season": "2023-24",
+      "rows": 10952
+    },
+    {
+      "season": "2024-25",
+      "rows": 2742965
+    },
+    {
+      "season": "2025-26",
+      "rows": 7244104
+    },
+    {
+      "season": "2026-27",
+      "rows": 49814
+    },
+    {
+      "season": "unknown",
+      "rows": 4479
+    }
+  ],
+  "source_price_timestamp_range": {
+    "min": "2023-12-18 11:00:03-08:00",
+    "max": "2026-10-08 05:59:24-07:00",
+    "rows": 82904046
+  },
+  "database_price_timestamp_range": {
+    "min": "2023-12-18T19:00:03Z",
+    "max": "2026-10-08T12:59:24Z",
+    "rows": 82904046
+  },
+  "source_trade_timestamp_range": {
+    "min": "2023-12-18 11:33:59-08:00",
+    "max": "2026-10-08 06:07:44-07:00",
+    "rows": 10052314
+  },
+  "database_trade_timestamp_range": {
+    "min": "2023-12-18T19:33:59Z",
+    "max": "2026-10-08T13:07:44Z",
+    "rows": 10052314
+  },
+  "duplicates": {
+    "source_price_key_duplicate_groups": 0,
+    "source_price_key_extra_rows": 0,
+    "source_price_exact_duplicate_groups": 0,
+    "source_price_exact_extra_rows": 0,
+    "database_price_key_duplicate_groups": 0,
+    "database_price_key_extra_rows": 0,
+    "source_trade_hash_duplicate_groups": 0,
+    "source_trade_hash_extra_rows": 0,
+    "source_trade_exact_duplicate_groups": 0,
+    "source_trade_exact_extra_rows": 0,
+    "database_trade_hash_duplicate_groups": 0,
+    "database_trade_hash_extra_rows": 0
+  },
+  "source_nulls": {
+    "events_null_event_id": 0,
+    "markets_null_condition_id": 0,
+    "markets_empty_condition_id": 1,
+    "prices_null_condition_id": 0,
+    "prices_null_token_id": 0,
+    "prices_null_timestamp": 0,
+    "trades_null_transaction_hash": 0,
+    "trades_null_condition_id": 0,
+    "trades_null_token_id": 0,
+    "trades_null_timestamp": 0
+  },
+  "database_nulls": {
+    "events_null_event_id": 0,
+    "markets_null_condition_id": 0,
+    "markets_empty_condition_id": 1,
+    "prices_null_condition_id": 0,
+    "prices_null_token_id": 0,
+    "prices_null_timestamp": 0,
+    "trades_null_transaction_hash": 0,
+    "trades_null_condition_id": 0,
+    "trades_null_token_id": 0,
+    "trades_null_timestamp": 0
+  },
+  "referential_checks": {
+    "source_prices_unknown_markets": 0,
+    "database_prices_unknown_markets": 0,
+    "source_trades_unknown_markets": 0,
+    "database_trades_unknown_markets": 0,
+    "source_markets_unknown_events": 0,
+    "database_markets_unknown_events": 0
+  },
+  "token_consistency": {
+    "source_prices": {
+      "price_rows": 82904046,
+      "matches_first_token": 82904046,
+      "matches_other_token": 0,
+      "token_not_on_market": 0
+    },
+    "database_prices": {
+      "price_rows": 82904046,
+      "matches_first_token": 82904046,
+      "matches_other_token": 0,
+      "token_not_on_market": 0
+    },
+    "source_trades": {
+      "trade_rows": 10052314,
+      "token_in_market": 10052314,
+      "token_not_on_market": 0,
+      "token_matches_outcome_index": 10046681
+    },
+    "database_trades": {
+      "trade_rows": 10052314,
+      "token_in_market": 10052314,
+      "token_not_on_market": 0,
+      "token_matches_outcome_index": 10046681
+    }
+  },
+  "market_trades_coverage": [
+    {
+      "trades_coverage": "capped",
+      "markets": 1302
+    },
+    {
+      "trades_coverage": "complete",
+      "markets": 45876
+    },
+    {
+      "trades_coverage": "none",
+      "markets": 18878
+    }
+  ],
+  "event_game_counts": [
+    {
+      "is_game": false,
+      "events": 756
+    },
+    {
+      "is_game": true,
+      "events": 2917
+    }
+  ],
+  "limitations": [
+    "Price history contains the first outcome token for each market. Opposite-token prices were not generated.",
+    "Minute fidelity does not guarantee an observation for every minute. Missing timestamps were not filled.",
+    "Trade history can be complete, capped, or absent. markets.trades_coverage preserves that status.",
+    "transaction_hash is not used as a uniqueness constraint.",
+    "One market has an empty condition_id and empty token_ids; the row was preserved."
+  ],
+  "success": true
+}

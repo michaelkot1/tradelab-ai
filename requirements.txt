@@ -1,0 +1,6 @@
+psycopg2-binary>=2.9
+pyarrow>=22
+polars>=1.38
+duckdb>=2.0
+SQLAlchemy>=2.0
+requests>=2.32

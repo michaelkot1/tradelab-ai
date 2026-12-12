@@ -1,0 +1,260 @@
+{
+  "revision": "a093af1820a6050f6d9c02f0282b56ca52b9acad",
+  "source_url": "https://huggingface.co/datasets/epinnock/polymarket-nba",
+  "license": "cc-by-4.0",
+  "snapshot_date": "2026-10-08",
+  "files": [
+    {
+      "source_filename": "data/events.parquet",
+      "dataset_group": "events",
+      "source_season": null,
+      "rows": 3673,
+      "row_groups": 1,
+      "columns": [
+        "event_id",
+        "slug",
+        "title",
+        "is_game",
+        "series_id",
+        "tags",
+        "start_date",
+        "end_date",
+        "closed",
+        "closed_time",
+        "volume",
+        "liquidity",
+        "open_interest",
+        "neg_risk",
+        "n_markets",
+        "description"
+      ],
+      "bytes": 422890,
+      "sha256": "0a3090bd195d9653fe9477f72e03deaf47c97a2105bbec108df6de9af36ec4d5"
+    },
+    {
+      "source_filename": "data/markets.parquet",
+      "dataset_group": "markets",
+      "source_season": null,
+      "rows": 66056,
+      "row_groups": 1,
+      "columns": [
+        "condition_id",
+        "market_id",
+        "event_id",
+        "event_slug",
+        "event_title",
+        "slug",
+        "question",
+        "group_item_title",
+        "market_type",
+        "player",
+        "line",
+        "outcomes",
+        "token_ids",
+        "final_prices",
+        "winner",
+        "closed",
+        "resolution_status",
+        "game_start_time",
+        "season",
+        "created_at",
+        "start_date",
+        "end_date",
+        "closed_time",
+        "volume",
+        "volume_clob",
+        "liquidity",
+        "neg_risk",
+        "description",
+        "trades_coverage"
+      ],
+      "bytes": 20711923,
+      "sha256": "e899af06d13bbc5fe37961b9810157c5099a70db8853301961123478748d9b68"
+    },
+    {
+      "source_filename": "data/prices/prices-2023-24.parquet",
+      "dataset_group": "prices",
+      "source_season": "2023-24",
+      "rows": 157718,
+      "row_groups": 1,
+      "columns": [
+        "condition_id",
+        "token_id",
+        "fidelity",
+        "timestamp",
+        "price"
+      ],
+      "bytes": 710640,
+      "sha256": "d523b3b6fa2a31278b4ca16c552b8e692e50e4668157aada22cc780a8abf8e05"
+    },
+    {
+      "source_filename": "data/prices/prices-2024-25.parquet",
+      "dataset_group": "prices",
+      "source_season": "2024-25",
+      "rows": 13105814,
+      "row_groups": 14,
+      "columns": [
+        "condition_id",
+        "token_id",
+        "fidelity",
+        "timestamp",
+        "price"
+      ],
+      "bytes": 76230851,
+      "sha256": "da3fc358a4b76afe4e78d0e402202f293e1ca44ed0b764c4964b5cd396f78209"
+    },
+    {
+      "source_filename": "data/prices/prices-2025-26.parquet",
+      "dataset_group": "prices",
+      "source_season": "2025-26",
+      "rows": 69091363,
+      "row_groups": 70,
+      "columns": [
+        "condition_id",
+        "token_id",
+        "fidelity",
+        "timestamp",
+        "price"
+      ],
+      "bytes": 504916872,
+      "sha256": "ff01e25b67495c9b289c27eb0111676cdd9d0ca80c9e3567bb2abdf63b5ff9d8"
+    },
+    {
+      "source_filename": "data/prices/prices-2026-27.parquet",
+      "dataset_group": "prices",
+      "source_season": "2026-27",
+      "rows": 515049,
+      "row_groups": 1,
+      "columns": [
+        "condition_id",
+        "token_id",
+        "fidelity",
+        "timestamp",
+        "price"
+      ],
+      "bytes": 1546907,
+      "sha256": "6f931f0a0f5437b5ae6a23a55046e54ddde7d524e5f29122dd82ebe1e4fc2809"
+    },
+    {
+      "source_filename": "data/prices/prices-unknown.parquet",
+      "dataset_group": "prices",
+      "source_season": "unknown",
+      "rows": 34102,
+      "row_groups": 1,
+      "columns": [
+        "condition_id",
+        "token_id",
+        "fidelity",
+        "timestamp",
+        "price"
+      ],
+      "bytes": 52611,
+      "sha256": "d6ec84000ab80c415b5b0fbc3c40f222a2b5642ac3a87bd9e4f02d19b42bb519"
+    },
+    {
+      "source_filename": "data/trades/trades-2023-24.parquet",
+      "dataset_group": "trades",
+      "source_season": "2023-24",
+      "rows": 10952,
+      "row_groups": 1,
+      "columns": [
+        "transaction_hash",
+        "condition_id",
+        "token_id",
+        "outcome",
+        "outcome_index",
+        "side",
+        "price",
+        "size",
+        "timestamp",
+        "wallet"
+      ],
+      "bytes": 678370,
+      "sha256": "cd954635d9f6231b7bde3afdd6fbfb61c09c0e839faf8df4ae45efdbd715e775"
+    },
+    {
+      "source_filename": "data/trades/trades-2024-25.parquet",
+      "dataset_group": "trades",
+      "source_season": "2024-25",
+      "rows": 2742965,
+      "row_groups": 3,
+      "columns": [
+        "transaction_hash",
+        "condition_id",
+        "token_id",
+        "outcome",
+        "outcome_index",
+        "side",
+        "price",
+        "size",
+        "timestamp",
+        "wallet"
+      ],
+      "bytes": 154057048,
+      "sha256": "9319c471a478c06455401a7a28a2a3632880f4826ca6b5373729c7cae9da4d31"
+    },
+    {
+      "source_filename": "data/trades/trades-2025-26.parquet",
+      "dataset_group": "trades",
+      "source_season": "2025-26",
+      "rows": 7244104,
+      "row_groups": 7,
+      "columns": [
+        "transaction_hash",
+        "condition_id",
+        "token_id",
+        "outcome",
+        "outcome_index",
+        "side",
+        "price",
+        "size",
+        "timestamp",
+        "wallet"
+      ],
+      "bytes": 381278605,
+      "sha256": "04f92dc29fc555e558d231534ef54e7997f27052691fd67f44bba97ef5a69159"
+    },
+    {
+      "source_filename": "data/trades/trades-2026-27.parquet",
+      "dataset_group": "trades",
+      "source_season": "2026-27",
+      "rows": 49814,
+      "row_groups": 1,
+      "columns": [
+        "transaction_hash",
+        "condition_id",
+        "token_id",
+        "outcome",
+        "outcome_index",
+        "side",
+        "price",
+        "size",
+        "timestamp",
+        "wallet"
+      ],
+      "bytes": 2487387,
+      "sha256": "c47a88413aacec00be5394b6bf383ad14c623b12e60ce786aae96952f8537500"
+    },
+    {
+      "source_filename": "data/trades/trades-unknown.parquet",
+      "dataset_group": "trades",
+      "source_season": "unknown",
+      "rows": 4479,
+      "row_groups": 1,
+      "columns": [
+        "transaction_hash",
+        "condition_id",
+        "token_id",
+        "outcome",
+        "outcome_index",
+        "side",
+        "price",
+        "size",
+        "timestamp",
+        "wallet"
+      ],
+      "bytes": 281044,
+      "sha256": "b467ebc58fb936929212ea6b24e71a5a3cf1154d5c21689a47c8677f5f4780e1"
+    }
+  ]
+}
