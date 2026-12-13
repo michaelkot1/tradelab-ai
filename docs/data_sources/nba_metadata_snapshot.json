@@ -1,0 +1,221 @@
+{
+  "datasets": {
+    "bbref_salaries": {
+      "source": "bbref",
+      "first_season": 2010,
+      "last_season": 2027,
+      "seasons": 18,
+      "updated": "2026-12-12T12:07:37Z"
+    },
+    "bbref_team_stats": {
+      "source": "bbref",
+      "first_season": 2010,
+      "last_season": 2027,
+      "seasons": 18,
+      "updated": "2026-12-12T12:07:37Z"
+    },
+    "betting_lines": {
+      "source": "espn",
+      "first_season": 2012,
+      "last_season": 2027,
+      "seasons": 16,
+      "updated": "2026-12-13T00:36:32Z"
+    },
+    "ctg_team_summary": {
+      "source": "ctg",
+      "first_season": 2004,
+      "last_season": 2027,
+      "seasons": 24,
+      "updated": "2026-12-12T12:07:37Z"
+    },
+    "epm": {
+      "source": "dunksandthrees",
+      "first_season": 2026,
+      "last_season": 2027,
+      "seasons": 2,
+      "updated": "2026-12-12T12:07:37Z"
+    },
+    "epm_daily": {
+      "source": "dunksandthrees",
+      "first_season": 2027,
+      "last_season": 2027,
+      "seasons": 1,
+      "updated": "2026-12-12T12:07:37Z"
+    },
+    "epm_predictive": {
+      "source": "dunksandthrees",
+      "first_season": 2026,
+      "last_season": 2027,
+      "seasons": 2,
+      "updated": "2026-12-12T12:07:37Z"
+    },
+    "epm_predictive_daily": {
+      "source": "dunksandthrees",
+      "first_season": 2027,
+      "last_season": 2027,
+      "seasons": 1,
+      "updated": "2026-12-12T12:07:37Z"
+    },
+    "espn_injuries": {
+      "source": "espn",
+      "first_season": 2027,
+      "last_season": 2027,
+      "seasons": 1,
+      "updated": "2026-12-13T00:36:32Z"
+    },
+    "four_factors": {
+      "source": "espn",
+      "first_season": 2019,
+      "last_season": 2027,
+      "seasons": 9,
+      "updated": "2026-12-13T00:36:32Z"
+    },
+    "game_events": {
+      "source": "stats",
+      "first_season": 1997,
+      "last_season": 2027,
+      "seasons": 31,
+      "updated": "2026-12-13T00:36:49Z"
+    },
+    "game_rotations": {
+      "source": "stats",
+      "first_season": 1997,
+      "last_season": 2027,
+      "seasons": 31,
+      "updated": "2026-12-13T00:36:49Z"
+    },
+    "games": {
+      "source": "stats",
+      "first_season": 1997,
+      "last_season": 2027,
+      "seasons": 31,
+      "updated": "2026-12-13T00:36:49Z"
+    },
+    "injury_report": {
+      "source": "stats",
+      "first_season": 2019,
+      "last_season": 2027,
+      "seasons": 9,
+      "updated": "2026-12-13T00:16:48Z"
+    },
+    "net_pts_season": {
+      "source": "espn",
+      "first_season": 2019,
+      "last_season": 2027,
+      "seasons": 9,
+      "updated": "2026-12-12T12:07:37Z"
+    },
+    "openrapm": {
+      "source": "openrapm",
+      "first_season": 1997,
+      "last_season": 2027,
+      "seasons": 31,
+      "updated": "2026-12-11T12:08:08Z"
+    },
+    "player_box": {
+      "source": "espn",
+      "first_season": 2019,
+      "last_season": 2027,
+      "seasons": 9,
+      "updated": "2026-12-13T00:36:32Z"
+    },
+    "player_details": {
+      "source": "espn",
+      "first_season": 2019,
+      "last_season": 2027,
+      "seasons": 9,
+      "updated": "2026-12-13T00:36:32Z"
+    },
+    "player_game_logs": {
+      "source": "stats",
+      "first_season": 1997,
+      "last_season": 2027,
+      "seasons": 31,
+      "updated": "2026-12-13T00:36:49Z"
+    },
+    "player_game_status": {
+      "source": "stats",
+      "first_season": 1997,
+      "last_season": 2027,
+      "seasons": 31,
+      "updated": "2026-12-13T00:36:49Z"
+    },
+    "player_season_stats": {
+      "source": "stats",
+      "first_season": 1997,
+      "last_season": 2027,
+      "seasons": 31,
+      "updated": "2026-12-13T00:36:49Z"
+    },
+    "player_seasons": {
+      "source": "stats",
+      "first_season": 1997,
+      "last_season": 2027,
+      "seasons": 31,
+      "updated": "2026-12-13T00:36:49Z"
+    },
+    "rosters_daily": {
+      "source": "stats",
+      "first_season": 2027,
+      "last_season": 2027,
+      "seasons": 1,
+      "updated": "2026-12-13T00:36:49Z"
+    },
+    "schedule": {
+      "source": "stats",
+      "first_season": 1997,
+      "last_season": 2027,
+      "seasons": 31,
+      "updated": "2026-12-13T00:36:49Z"
+    },
+    "team_box": {
+      "source": "espn",
+      "first_season": 2019,
+      "last_season": 2027,
+      "seasons": 9,
+      "updated": "2026-12-13T00:36:32Z"
+    },
+    "team_epm": {
+      "source": "dunksandthrees",
+      "first_season": 2027,
+      "last_season": 2027,
+      "seasons": 1,
+      "updated": "2026-12-12T12:07:37Z"
+    },
+    "team_epm_daily": {
+      "source": "dunksandthrees",
+      "first_season": 2027,
+      "last_season": 2027,
+      "seasons": 1,
+      "updated": "2026-12-12T12:07:37Z"
+    },
+    "team_game_logs": {
+      "source": "stats",
+      "first_season": 1997,
+      "last_season": 2027,
+      "seasons": 31,
+      "updated": "2026-12-13T00:36:49Z"
+    },
+    "team_openrapm": {
+      "source": "openrapm",
+      "first_season": 2027,
+      "last_season": 2027,
+      "seasons": 1,
+      "updated": "2026-12-12T12:07:37Z"
+    },
+    "team_openrapm_daily": {
+      "source": "openrapm",
+      "first_season": 2027,
+      "last_season": 2027,
+      "seasons": 1,
+      "updated": "2026-12-12T12:07:37Z"
+    },
+    "team_seasons": {
+      "source": "stats",
+      "first_season": 1997,
+      "last_season": 2027,
+      "seasons": 31,
+      "updated": "2026-12-13T00:36:49Z"
+    }
+  }
+}

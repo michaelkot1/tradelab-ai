@@ -472,3 +472,43 @@ def connect(
         con.close()
         raise
     return con
+
+
+def connect_nba(
+    nba_source_revision: str,
+    nba_curated_revision: str,
+    datasets: list[dict[str, object]],
+    polymarket_revision: str | None = None,
+    **kwargs: object,
+) -> duckdb.DuckDBPyConnection:
+    """Open Polymarket views, then NBA raw and curated views on the same in-memory connection.
+
+    NBA views do not grant research approval. Read ``pg.raw.dataset_research_status``
+    before using a column as a model feature.
+    """
+
+    from query.nba import create_nba_views
+
+    connection = connect(revision=polymarket_revision, **kwargs)  # type: ignore[arg-type]
+    create_nba_views(
+        connection,
+        source_revision=nba_source_revision,
+        curated_revision=nba_curated_revision,
+    )
+    return connection
+
+
+def attach_nba_views(
+    con: duckdb.DuckDBPyConnection,
+    source_revision: str | None = None,
+    curated_revision: str | None = None,
+) -> None:
+    """Add read-only NBA views to an existing catalog connection.
+
+    This does not replace ``prices``, ``trades``, ``events``, or ``markets``.
+    Each call reads GCS or raises. It does not open a shared writable database.
+    """
+
+    from query.nba import create_nba_views
+
+    create_nba_views(con, source_revision=source_revision, curated_revision=curated_revision)

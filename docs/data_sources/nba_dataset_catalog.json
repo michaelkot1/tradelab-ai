@@ -1,0 +1,2793 @@
+{
+  "catalog_status": "ingested",
+  "applied": true,
+  "research_approval_default": "historical_when_validated",
+  "license_decision": {
+    "license_status": "approved",
+    "decided_on": "2026-12-12",
+    "note": "User confirmed on 2026-12-12 that every in-scope physical NBA dataset from the llimllib/nba_data publisher catalog is license_status approved for TradeLab storage and research licensing. This decision does not set data_quality_status, does not approve pregame or live prediction, and does not treat game-clock time as UTC or retrospective betting lines as pregame."
+  },
+  "source_revision": "dbc0914750120ff21dae42519694eaf324f043c7d620b3eeb4493a2f55e36f0f",
+  "curated_revision": "9ff26d9018671d18d753acc72ed9b1cf020ba299b34420d4a9f6006d866f5465",
+  "curated_transform": "nba-curated-v1",
+  "github_commit": "5e0a8663478472ab24268056bd651e32c978e1fa",
+  "metadata_json_sha256": "70461cfe6ab4bccf3a9373701963573758b924593a2acf1afc114bd4061d34d6",
+  "crosswalk": {
+    "pair_slug_matched_events": 2762,
+    "set_a_in_window_pair_slug": 2733,
+    "set_b_exact_scheduled_start": 2733,
+    "intersection": 2704,
+    "only_a": 29,
+    "only_b": 29,
+    "high_confidence": 2727,
+    "high_confidence_events": 2727,
+    "high_confidence_games": 2727,
+    "candidate_unresolved": 105,
+    "rejected_ambiguous": 6,
+    "unmatched_polymarket": 105,
+    "unmatched_nba": 940,
+    "rows": 3883,
+    "high_confidence_expected": 2727,
+    "high_confidence_matches_expected": true,
+    "set_a_expected": 2733,
+    "set_b_expected": 2733,
+    "sets_are_not_the_same_events": true,
+    "equal_scheduled_starts_are_not_actual_tip_times": true,
+    "gate_14": "pass"
+  },
+  "exclusions": [
+    {
+      "name": "ncaam",
+      "reason": "Men's college basketball is a separate publisher catalog. Out of scope for this NBA lake. The exclusion is scope, not license."
+    },
+    {
+      "name": "player_season_stats_per_game",
+      "reason": "Derived SQL view over player_season_stats. Not a separate physical source file."
+    },
+    {
+      "name": "player_season_stats_per_36",
+      "reason": "Derived SQL view over player_season_stats. Not a separate physical source file."
+    },
+    {
+      "name": "player_season_stats_per_100",
+      "reason": "Derived SQL view over player_season_stats. Not a separate physical source file."
+    },
+    {
+      "name": "metadata",
+      "reason": "Publisher catalog table. Preserved as a snapshot, not registered as a fact dataset and not invented as a season Parquet."
+    }
+  ],
+  "datasets": [
+    {
+      "dataset_name": "nba_players",
+      "source_dataset": "players",
+      "source_key": "catalog",
+      "layer": "catalog_table",
+      "grain": "One row per player_id. Latest name only. Catalog table inside nba.duckdb, not a publisher season Parquet.",
+      "description": "One row per player_id. Latest name only. Catalog table inside nba.duckdb, not a publisher season Parquet.",
+      "primary_key": [
+        "player_id"
+      ],
+      "season_partitioned": false,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "identity_latest_name_only",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 1,
+      "row_count": 4483,
+      "byte_size": 45093,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": null
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": true,
+          "predicate_sql": "join on nba_game_id, nba_team_id, or nba_player_id; do not read outcome columns",
+          "lag_rule": "Identity columns only. games has no tip clock. players stores the latest name, not a name history."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a completed-game result table."
+        },
+        "historical_performance": {
+          "allowed": true,
+          "predicate_sql": "feature.game_date < predicted.game_date when a game_date exists",
+          "lag_rule": "Identity for a prior game_date. Not a result."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_team_seasons",
+      "source_dataset": "team_seasons",
+      "source_key": "stats",
+      "layer": "raw_source_parquet",
+      "grain": "One row per team that played that season, including All-Star and international opponents.",
+      "description": "One row per team that played that season, including All-Star and international opponents.",
+      "primary_key": [
+        "season",
+        "team_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "identity_no_event_time",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 1,
+      "row_count": 1069,
+      "byte_size": 69530,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          1997,
+          1998,
+          1999,
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026,
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": {
+          "source": "stats",
+          "first_season": 1997,
+          "last_season": 2027,
+          "seasons": 31,
+          "updated": "2026-12-13T00:36:49Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": true,
+          "predicate_sql": "join on nba_game_id, nba_team_id, or nba_player_id; do not read outcome columns",
+          "lag_rule": "Identity columns only. games has no tip clock. players stores the latest name, not a name history."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a completed-game result table."
+        },
+        "historical_performance": {
+          "allowed": true,
+          "predicate_sql": "feature.game_date < predicted.game_date when a game_date exists",
+          "lag_rule": "Identity for a prior game_date. Not a result."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_player_seasons",
+      "source_dataset": "player_seasons",
+      "source_key": "stats",
+      "layer": "raw_source_parquet",
+      "grain": "One row per player who played, has season stats, or is on a roster.",
+      "description": "One row per player who played, has season stats, or is on a roster.",
+      "primary_key": [
+        "season",
+        "player_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "identity_no_event_time",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 1,
+      "row_count": 17977,
+      "byte_size": 210464,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          1997,
+          1998,
+          1999,
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026,
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": {
+          "source": "stats",
+          "first_season": 1997,
+          "last_season": 2027,
+          "seasons": 31,
+          "updated": "2026-12-13T00:36:49Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": true,
+          "predicate_sql": "join on nba_game_id, nba_team_id, or nba_player_id; do not read outcome columns",
+          "lag_rule": "Identity columns only. games has no tip clock. players stores the latest name, not a name history."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a completed-game result table."
+        },
+        "historical_performance": {
+          "allowed": true,
+          "predicate_sql": "feature.game_date < predicted.game_date when a game_date exists",
+          "lag_rule": "Identity for a prior game_date. Not a result."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_games",
+      "source_dataset": "games",
+      "source_key": "stats",
+      "layer": "raw_source_parquet",
+      "grain": "One row per game present in team_game_logs. No tip timestamp.",
+      "description": "One row per game present in team_game_logs. No tip timestamp.",
+      "primary_key": [
+        "season",
+        "game_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "identity_no_tip_clock",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 1,
+      "row_count": 40453,
+      "byte_size": 221521,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          1997,
+          1998,
+          1999,
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026,
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": "1996-11-01",
+        "game_date_max": "2026-12-11",
+        "metadata": {
+          "source": "stats",
+          "first_season": 1997,
+          "last_season": 2027,
+          "seasons": 31,
+          "updated": "2026-12-13T00:36:49Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": true,
+          "predicate_sql": "join on nba_game_id, nba_team_id, or nba_player_id; do not read outcome columns",
+          "lag_rule": "Identity columns only. games has no tip clock. players stores the latest name, not a name history."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a completed-game result table."
+        },
+        "historical_performance": {
+          "allowed": true,
+          "predicate_sql": "feature.game_date < predicted.game_date when a game_date exists",
+          "lag_rule": "Identity for a prior game_date. Not a result."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_schedule",
+      "source_dataset": "schedule",
+      "source_key": "stats",
+      "layer": "raw_source_parquet",
+      "grain": "One row per scheduleleaguev2 game, played or not. start_time is scheduled tip.",
+      "description": "One row per scheduleleaguev2 game, played or not. start_time is scheduled tip.",
+      "primary_key": [
+        "season",
+        "game_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "scheduled_tip_not_actual",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 1,
+      "row_count": 41448,
+      "byte_size": 575362,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          1997,
+          1998,
+          1999,
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026,
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": "1996-11-01",
+        "game_date_max": "2027-04-11",
+        "metadata": {
+          "source": "stats",
+          "first_season": 1997,
+          "last_season": 2027,
+          "seasons": 31,
+          "updated": "2026-12-13T00:36:49Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": true,
+          "predicate_sql": "prediction uses game_id, game_date, start_time, team ids, game_type, and neutral_site only",
+          "lag_rule": "start_time is scheduled tip, not actual tip. status and status_text are not pregame features. Seasons 1997-2026 were fetched once in November 2026."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "status inside a later snapshot is not the status traders saw on the game date."
+        },
+        "historical_performance": {
+          "allowed": true,
+          "predicate_sql": "feature.game_date < predicted.game_date",
+          "lag_rule": "Schedule identity for a game whose game_date is strictly before the predicted game_date."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_team_game_logs",
+      "source_dataset": "team_game_logs",
+      "source_key": "stats",
+      "layer": "raw_source_parquet",
+      "grain": "One row per team per game. Traditional and advanced box score.",
+      "description": "One row per team per game. Traditional and advanced box score.",
+      "primary_key": [
+        "season",
+        "game_id",
+        "team_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "postgame_results_prior_game_lag_only",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_partial",
+      "batch": 2,
+      "row_count": 80906,
+      "byte_size": 4638362,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          1997,
+          1998,
+          1999,
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026,
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": "1996-11-01",
+        "game_date_max": "2026-12-11",
+        "metadata": {
+          "source": "stats",
+          "first_season": 1997,
+          "last_season": 2027,
+          "seasons": 31,
+          "updated": "2026-12-13T00:36:49Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "Same-game results, post-game labels, and season aggregates are not pregame information."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": true,
+          "predicate_sql": "the question is about a completed game",
+          "lag_rule": "Completed-game results and labels."
+        },
+        "historical_performance": {
+          "allowed": true,
+          "predicate_sql": "feature.game_date < predicted.game_date",
+          "lag_rule": "Final box score. Usable only when feature.game_date is strictly before the predicted game_date. Same-day earlier tips are not treated as known."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_player_game_logs",
+      "source_dataset": "player_game_logs",
+      "source_key": "stats",
+      "layer": "raw_source_parquet",
+      "grain": "One row per player who played. DNPs are absent.",
+      "description": "One row per player who played. DNPs are absent.",
+      "primary_key": [
+        "season",
+        "game_id",
+        "player_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "postgame_results_prior_game_lag_only",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_partial",
+      "batch": 2,
+      "row_count": 849249,
+      "byte_size": 45458966,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          1997,
+          1998,
+          1999,
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026,
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": "1996-11-01",
+        "game_date_max": "2026-12-11",
+        "metadata": {
+          "source": "stats",
+          "first_season": 1997,
+          "last_season": 2027,
+          "seasons": 31,
+          "updated": "2026-12-13T00:36:49Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "Same-game results, post-game labels, and season aggregates are not pregame information."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": true,
+          "predicate_sql": "the question is about a completed game",
+          "lag_rule": "Completed-game results and labels."
+        },
+        "historical_performance": {
+          "allowed": true,
+          "predicate_sql": "feature.game_date < predicted.game_date",
+          "lag_rule": "Final box score. Usable only when feature.game_date is strictly before the predicted game_date. Same-day earlier tips are not treated as known."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_player_season_stats",
+      "source_dataset": "player_season_stats",
+      "source_key": "stats",
+      "layer": "raw_source_parquet",
+      "grain": "One row per player per season_type. Season totals, not an as-of panel.",
+      "description": "One row per player per season_type. Season totals, not an as-of panel.",
+      "primary_key": [
+        "season",
+        "season_type",
+        "player_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "retrospective_season_aggregate",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 2,
+      "row_count": 21161,
+      "byte_size": 4039638,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          1997,
+          1998,
+          1999,
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026,
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": {
+          "source": "stats",
+          "first_season": 1997,
+          "last_season": 2027,
+          "seasons": 31,
+          "updated": "2026-12-13T00:36:49Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "Same-game results, post-game labels, and season aggregates are not pregame information."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": true,
+          "predicate_sql": "season is complete before the question's as-of date",
+          "lag_rule": "A finished season's aggregate describes games already played. The current season is a running total."
+        },
+        "historical_performance": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No per-game availability time. A season row used inside that season leaks later games."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_player_box",
+      "source_dataset": "player_box",
+      "source_key": "espn",
+      "layer": "raw_source_parquet",
+      "grain": "One ESPN player-game row.",
+      "description": "One ESPN player-game row.",
+      "primary_key": [
+        "season",
+        "game_id",
+        "player_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "postgame_results_prior_game_lag_only",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 2,
+      "row_count": 225793,
+      "byte_size": 13016458,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026,
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": {
+          "source": "espn",
+          "first_season": 2019,
+          "last_season": 2027,
+          "seasons": 9,
+          "updated": "2026-12-13T00:36:32Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "Same-game results, post-game labels, and season aggregates are not pregame information."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": true,
+          "predicate_sql": "the question is about a completed game",
+          "lag_rule": "Completed-game results and labels."
+        },
+        "historical_performance": {
+          "allowed": true,
+          "predicate_sql": "feature.game_date < predicted.game_date",
+          "lag_rule": "Final box score. Usable only when feature.game_date is strictly before the predicted game_date. Same-day earlier tips are not treated as known."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_team_box",
+      "source_dataset": "team_box",
+      "source_key": "espn",
+      "layer": "raw_source_parquet",
+      "grain": "One ESPN team-game row.",
+      "description": "One ESPN team-game row.",
+      "primary_key": [
+        "season",
+        "game_id",
+        "team_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "postgame_results_prior_game_lag_only",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 2,
+      "row_count": 21168,
+      "byte_size": 1281409,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026,
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": {
+          "source": "espn",
+          "first_season": 2019,
+          "last_season": 2027,
+          "seasons": 9,
+          "updated": "2026-12-13T00:36:32Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "Same-game results, post-game labels, and season aggregates are not pregame information."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": true,
+          "predicate_sql": "the question is about a completed game",
+          "lag_rule": "Completed-game results and labels."
+        },
+        "historical_performance": {
+          "allowed": true,
+          "predicate_sql": "feature.game_date < predicted.game_date",
+          "lag_rule": "Final box score. Usable only when feature.game_date is strictly before the predicted game_date. Same-day earlier tips are not treated as known."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_injury_report",
+      "source_dataset": "injury_report",
+      "source_key": "stats",
+      "layer": "raw_source_parquet",
+      "grain": "One row per saved report, game, and listed player.",
+      "description": "One row per saved report, game, and listed player.",
+      "primary_key": [
+        "report_time",
+        "game_id",
+        "player_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "publication_time_before_prediction",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 3,
+      "row_count": 372224,
+      "byte_size": 1166806,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026,
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": "2018-12-17",
+        "game_date_max": "2026-12-13",
+        "metadata": {
+          "source": "stats",
+          "first_season": 2019,
+          "last_season": 2027,
+          "seasons": 9,
+          "updated": "2026-12-13T00:16:48Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": true,
+          "predicate_sql": "report_time < prediction_timestamp AND report_time < schedule.start_time",
+          "lag_rule": "Publication time. A report is usable only when report_time precedes the prediction and the scheduled tip. A player absent from a report is not healthy."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "The saved row is a pre-tip report, not the post-game DNP."
+        },
+        "historical_performance": {
+          "allowed": true,
+          "predicate_sql": "report_time < prediction_timestamp",
+          "lag_rule": "Earlier reports are publication history, not proof the player was healthy when unlisted."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "validation_note": "game_id references schedule. Ids 0022600341-0022600354 match schedule season, date, and team and are absent from games because they are not played-game rows. 372224 reports are before scheduled tip; 0 are at or after tip. Live and pregame use are not approved.",
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_espn_injuries",
+      "source_dataset": "espn_injuries",
+      "source_key": "espn",
+      "layer": "raw_source_parquet",
+      "grain": "One row per ESPN injury fetch and player.",
+      "description": "One row per ESPN injury fetch and player.",
+      "primary_key": [
+        "fetched_at",
+        "player_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "collection_time_not_interchangeable_with_update",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 3,
+      "row_count": 42853,
+      "byte_size": 317399,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": {
+          "source": "espn",
+          "first_season": 2027,
+          "last_season": 2027,
+          "seasons": 1,
+          "updated": "2026-12-13T00:36:32Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "fetched_at begins 2026-11-12, after the Polymarket price window. updated_at is ESPN's edit time and is not the catalog availability time."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a completed-game result table."
+        },
+        "historical_performance": {
+          "allowed": true,
+          "predicate_sql": "fetched_at < prediction_timestamp",
+          "lag_rule": "Availability is fetched_at, which can be later than updated_at."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_rosters_daily",
+      "source_dataset": "rosters_daily",
+      "source_key": "stats",
+      "layer": "raw_source_parquet",
+      "grain": "One row per roster fetch date, team, and player.",
+      "description": "One row per roster fetch date, team, and player.",
+      "primary_key": [
+        "as_of_date",
+        "team_id",
+        "player_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "collection_date_after_price_window",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 3,
+      "row_count": 19951,
+      "byte_size": 23676,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": {
+          "source": "stats",
+          "first_season": 2027,
+          "last_season": 2027,
+          "seasons": 1,
+          "updated": "2026-12-13T00:36:49Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "as_of_date is the US Eastern fetch date starting 2026-11-05. No overlap with the price window. A missing day is a failed fetch, not a roster fact."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a completed-game result table."
+        },
+        "historical_performance": {
+          "allowed": true,
+          "predicate_sql": "as_of_date <= decision_date AND as_of_date >= DATE '2026-11-05'",
+          "lag_rule": "Latest snapshot on or before a decision date only when that date is on or after 2026-11-05."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_betting_lines",
+      "source_dataset": "betting_lines",
+      "source_key": "espn",
+      "layer": "raw_source_parquet",
+      "grain": "One row per game and sportsbook provider. No odds timestamp.",
+      "description": "One row per game and sportsbook provider. No odds timestamp.",
+      "primary_key": [
+        "season",
+        "game_id",
+        "provider_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "retrospective_lines_no_availability_clock",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 3,
+      "row_count": 23555,
+      "byte_size": 270305,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026,
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": {
+          "source": "espn",
+          "first_season": 2012,
+          "last_season": 2027,
+          "seasons": 16,
+          "updated": "2026-12-13T00:36:32Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No observation timestamp. Open and close are not placed before tip from this table. ESPN rows are fetched after the game is final."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "The line is not a final score. It is a retrospective sportsbook comparison."
+        },
+        "historical_performance": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "Closing numbers without an availability clock are not historical pregame features."
+        },
+        "sportsbook_comparison": {
+          "allowed": true,
+          "predicate_sql": "label the comparison as retrospective; do not treat close_* as a verified pre-tip print",
+          "lag_rule": "Provider and open/close labels stay on the row. Comparison is retrospective because availability time is absent."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_game_events",
+      "source_dataset": "game_events",
+      "source_key": "stats",
+      "layer": "raw_source_parquet",
+      "grain": "One row per play-by-play action. time is elapsed game-clock seconds.",
+      "description": "One row per play-by-play action. time is elapsed game-clock seconds.",
+      "primary_key": [
+        "game_id",
+        "action_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "game_clock_not_utc",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 4,
+      "row_count": 19235190,
+      "byte_size": 296308460,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          1997,
+          1998,
+          1999,
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026,
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": {
+          "source": "stats",
+          "first_season": 1997,
+          "last_season": 2027,
+          "seasons": 31,
+          "updated": "2026-12-13T00:36:49Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "Same-game results, post-game labels, and season aggregates are not pregame information."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": true,
+          "predicate_sql": "post-game description only",
+          "lag_rule": "Play-by-play and stints describe a completed game. Running score includes the eventual result."
+        },
+        "historical_performance": {
+          "allowed": true,
+          "predicate_sql": "feature game is complete and feature.game_date < predicted.game_date; do not add game clock to scheduled_start_utc",
+          "lag_rule": "Prior completed games only. time, in_time, and out_time stay elapsed game-clock seconds."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_game_rotations",
+      "source_dataset": "game_rotations",
+      "source_key": "stats",
+      "layer": "raw_source_parquet",
+      "grain": "One row per player stint. in_time and out_time are elapsed game-clock seconds.",
+      "description": "One row per player stint. in_time and out_time are elapsed game-clock seconds.",
+      "primary_key": [
+        "game_id",
+        "player_id",
+        "in_time"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "game_clock_not_utc",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 4,
+      "row_count": 2382054,
+      "byte_size": 14277168,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          1997,
+          1998,
+          1999,
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026,
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": {
+          "source": "stats",
+          "first_season": 1997,
+          "last_season": 2027,
+          "seasons": 31,
+          "updated": "2026-12-13T00:36:49Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "Same-game results, post-game labels, and season aggregates are not pregame information."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": true,
+          "predicate_sql": "post-game description only",
+          "lag_rule": "Play-by-play and stints describe a completed game. Running score includes the eventual result."
+        },
+        "historical_performance": {
+          "allowed": true,
+          "predicate_sql": "feature game is complete and feature.game_date < predicted.game_date; do not add game clock to scheduled_start_utc",
+          "lag_rule": "Prior completed games only. time, in_time, and out_time stay elapsed game-clock seconds."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_player_game_status",
+      "source_dataset": "player_game_status",
+      "source_key": "stats",
+      "layer": "raw_source_parquet",
+      "grain": "Post-game availability label. Not a pregame injury designation.",
+      "description": "Post-game availability label. Not a pregame injury designation.",
+      "primary_key": [
+        "game_id",
+        "player_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "postgame_label_not_pregame_status",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 4,
+      "row_count": 1027652,
+      "byte_size": 1752368,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          1997,
+          1998,
+          1999,
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026,
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": {
+          "source": "stats",
+          "first_season": 1997,
+          "last_season": 2027,
+          "seasons": 31,
+          "updated": "2026-12-13T00:36:49Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "Same-game results, post-game labels, and season aggregates are not pregame information."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": true,
+          "predicate_sql": "the question is about a completed game",
+          "lag_rule": "Completed-game results and labels."
+        },
+        "historical_performance": {
+          "allowed": true,
+          "predicate_sql": "feature.game_date < predicted.game_date",
+          "lag_rule": "Final box score. Usable only when feature.game_date is strictly before the predicted game_date. Same-day earlier tips are not treated as known."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_four_factors",
+      "source_dataset": "four_factors",
+      "source_key": "espn",
+      "layer": "raw_source_parquet",
+      "grain": "One row per team, game, and ESPN action type.",
+      "description": "One row per team, game, and ESPN action type.",
+      "primary_key": [
+        "season",
+        "game_id",
+        "team_id",
+        "action_type"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "postgame_results_prior_game_lag_only",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 4,
+      "row_count": 188172,
+      "byte_size": 1151323,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026,
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": {
+          "source": "espn",
+          "first_season": 2019,
+          "last_season": 2027,
+          "seasons": 9,
+          "updated": "2026-12-13T00:36:32Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "Same-game results, post-game labels, and season aggregates are not pregame information."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": true,
+          "predicate_sql": "the question is about a completed game",
+          "lag_rule": "Completed-game results and labels."
+        },
+        "historical_performance": {
+          "allowed": true,
+          "predicate_sql": "feature.game_date < predicted.game_date",
+          "lag_rule": "Final box score. Usable only when feature.game_date is strictly before the predicted game_date. Same-day earlier tips are not treated as known."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_player_details",
+      "source_dataset": "player_details",
+      "source_key": "espn",
+      "layer": "raw_source_parquet",
+      "grain": "One row per player, game, and finer ESPN action type.",
+      "description": "One row per player, game, and finer ESPN action type.",
+      "primary_key": [
+        "season",
+        "game_id",
+        "player_id",
+        "action_type"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "postgame_results_prior_game_lag_only",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 5,
+      "row_count": 6651856,
+      "byte_size": 48495974,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026,
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": {
+          "source": "espn",
+          "first_season": 2019,
+          "last_season": 2027,
+          "seasons": 9,
+          "updated": "2026-12-13T00:36:32Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "Same-game results, post-game labels, and season aggregates are not pregame information."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": true,
+          "predicate_sql": "the question is about a completed game",
+          "lag_rule": "Completed-game results and labels."
+        },
+        "historical_performance": {
+          "allowed": true,
+          "predicate_sql": "feature.game_date < predicted.game_date",
+          "lag_rule": "Final box score. Usable only when feature.game_date is strictly before the predicted game_date. Same-day earlier tips are not treated as known."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_net_pts_season",
+      "source_dataset": "net_pts_season",
+      "source_key": "espn",
+      "layer": "raw_source_parquet",
+      "grain": "ESPN season totals. Not an as-of panel.",
+      "description": "ESPN season totals. Not an as-of panel.",
+      "primary_key": [
+        "season",
+        "season_type",
+        "player_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "retrospective_season_aggregate",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 5,
+      "row_count": 7358,
+      "byte_size": 260534,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026,
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": {
+          "source": "espn",
+          "first_season": 2019,
+          "last_season": 2027,
+          "seasons": 9,
+          "updated": "2026-12-12T12:07:37Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "Same-game results, post-game labels, and season aggregates are not pregame information."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": true,
+          "predicate_sql": "season is complete before the question's as-of date",
+          "lag_rule": "A finished season's aggregate describes games already played. The current season is a running total."
+        },
+        "historical_performance": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No per-game availability time. A season row used inside that season leaks later games."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_bbref_team_stats",
+      "source_dataset": "bbref_team_stats",
+      "source_key": "bbref",
+      "layer": "raw_source_parquet",
+      "grain": "One Basketball-Reference team regular-season row.",
+      "description": "One Basketball-Reference team regular-season row.",
+      "primary_key": [
+        "season",
+        "team_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "retrospective_season_aggregate",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 5,
+      "row_count": 540,
+      "byte_size": 570617,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026,
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": {
+          "source": "bbref",
+          "first_season": 2010,
+          "last_season": 2027,
+          "seasons": 18,
+          "updated": "2026-12-12T12:07:37Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "Same-game results, post-game labels, and season aggregates are not pregame information."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": true,
+          "predicate_sql": "season is complete before the question's as-of date",
+          "lag_rule": "A finished season's aggregate describes games already played. The current season is a running total."
+        },
+        "historical_performance": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No per-game availability time. A season row used inside that season leaks later games."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_bbref_salaries",
+      "source_dataset": "bbref_salaries",
+      "source_key": "bbref",
+      "layer": "raw_source_parquet",
+      "grain": "One salary row per player, team, and season. No publication date.",
+      "description": "One salary row per player, team, and season. No publication date.",
+      "primary_key": [
+        "season",
+        "team_id",
+        "bbref_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "no_publication_timestamp",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 5,
+      "row_count": 10415,
+      "byte_size": 130573,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026,
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": {
+          "source": "bbref",
+          "first_season": 2010,
+          "last_season": 2027,
+          "seasons": 18,
+          "updated": "2026-12-12T12:07:37Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "Same-game results, post-game labels, and season aggregates are not pregame information."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": true,
+          "predicate_sql": "season is complete before the question's as-of date",
+          "lag_rule": "A finished season's aggregate describes games already played. The current season is a running total."
+        },
+        "historical_performance": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No per-game availability time. A season row used inside that season leaks later games."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_ctg_team_summary",
+      "source_dataset": "ctg_team_summary",
+      "source_key": "ctg",
+      "layer": "raw_source_parquet",
+      "grain": "Cleaning the Glass team-season summary. as_of_date is the scrape, not a daily panel.",
+      "description": "Cleaning the Glass team-season summary. as_of_date is the scrape, not a daily panel.",
+      "primary_key": [
+        "season",
+        "season_type",
+        "team_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "retrospective_single_scrape_date",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 5,
+      "row_count": 1112,
+      "byte_size": 136626,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026,
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": {
+          "source": "ctg",
+          "first_season": 2004,
+          "last_season": 2027,
+          "seasons": 24,
+          "updated": "2026-12-12T12:07:37Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "Same-game results, post-game labels, and season aggregates are not pregame information."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": true,
+          "predicate_sql": "use only as a description of a season already finished before the built or as-of date",
+          "lag_rule": "The publication or built date restates finished seasons. It is not the rating knowable on a game date inside the season."
+        },
+        "historical_performance": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No per-game availability time. A season row used inside that season leaks later games."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_epm",
+      "source_dataset": "epm",
+      "source_key": "dunksandthrees",
+      "layer": "raw_source_parquet",
+      "grain": "Actual EPM for a season. No as-of column.",
+      "description": "Actual EPM for a season. No as-of column.",
+      "primary_key": [
+        "season",
+        "season_type",
+        "player_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "retrospective_season_snapshot",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 5,
+      "row_count": 1304,
+      "byte_size": 218810,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          2026,
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": {
+          "source": "dunksandthrees",
+          "first_season": 2026,
+          "last_season": 2027,
+          "seasons": 2,
+          "updated": "2026-12-12T12:07:37Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "Same-game results, post-game labels, and season aggregates are not pregame information."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": true,
+          "predicate_sql": "use only as a description of a season already finished before the built or as-of date",
+          "lag_rule": "The publication or built date restates finished seasons. It is not the rating knowable on a game date inside the season."
+        },
+        "historical_performance": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No per-game availability time. A season row used inside that season leaks later games."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_epm_predictive",
+      "source_dataset": "epm_predictive",
+      "source_key": "dunksandthrees",
+      "layer": "raw_source_parquet",
+      "grain": "One prediction per player on the saved file.",
+      "description": "One prediction per player on the saved file.",
+      "primary_key": [
+        "season",
+        "player_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "retrospective_snapshot_dates_only",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 5,
+      "row_count": 1137,
+      "byte_size": 230768,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          2026,
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": {
+          "source": "dunksandthrees",
+          "first_season": 2026,
+          "last_season": 2027,
+          "seasons": 2,
+          "updated": "2026-12-12T12:07:37Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "Same-game results, post-game labels, and season aggregates are not pregame information."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": true,
+          "predicate_sql": "use only as a description of a season already finished before the built or as-of date",
+          "lag_rule": "The publication or built date restates finished seasons. It is not the rating knowable on a game date inside the season."
+        },
+        "historical_performance": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No per-game availability time. A season row used inside that season leaks later games."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_epm_daily",
+      "source_dataset": "epm_daily",
+      "source_key": "dunksandthrees",
+      "layer": "raw_source_parquet",
+      "grain": "Actual EPM on a fetch date. Starts after the price window.",
+      "description": "Actual EPM on a fetch date. Starts after the price window.",
+      "primary_key": [
+        "as_of_date",
+        "season_type",
+        "player_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "fetch_date_after_price_window",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 5,
+      "row_count": 19876,
+      "byte_size": 1099627,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": {
+          "source": "dunksandthrees",
+          "first_season": 2027,
+          "last_season": 2027,
+          "seasons": 1,
+          "updated": "2026-12-12T12:07:37Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "The stored as-of dates start after 2026-10-08. They do not cover the Polymarket price window."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a completed-game result table."
+        },
+        "historical_performance": {
+          "allowed": true,
+          "predicate_sql": "as_of_date <= decision_date OR through_date < decision_date",
+          "lag_rule": "A daily row is knowable only after its as-of or through date, which is outside the current price tape."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_epm_predictive_daily",
+      "source_dataset": "epm_predictive_daily",
+      "source_key": "dunksandthrees",
+      "layer": "raw_source_parquet",
+      "grain": "Predictive EPM on a fetch date. Starts after the price window.",
+      "description": "Predictive EPM on a fetch date. Starts after the price window.",
+      "primary_key": [
+        "as_of_date",
+        "player_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "fetch_date_after_price_window",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 5,
+      "row_count": 26636,
+      "byte_size": 3503778,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": {
+          "source": "dunksandthrees",
+          "first_season": 2027,
+          "last_season": 2027,
+          "seasons": 1,
+          "updated": "2026-12-12T12:07:37Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "The stored as-of dates start after 2026-10-08. They do not cover the Polymarket price window."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a completed-game result table."
+        },
+        "historical_performance": {
+          "allowed": true,
+          "predicate_sql": "as_of_date <= decision_date OR through_date < decision_date",
+          "lag_rule": "A daily row is knowable only after its as-of or through date, which is outside the current price tape."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_team_epm",
+      "source_dataset": "team_epm",
+      "source_key": "dunksandthrees",
+      "layer": "raw_source_parquet",
+      "grain": "Latest Dunks and Threes team rating day.",
+      "description": "Latest Dunks and Threes team rating day.",
+      "primary_key": [
+        "season",
+        "team_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "fetch_date_after_price_window",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 5,
+      "row_count": 30,
+      "byte_size": 3773,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": {
+          "source": "dunksandthrees",
+          "first_season": 2027,
+          "last_season": 2027,
+          "seasons": 1,
+          "updated": "2026-12-12T12:07:37Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "The stored as-of dates start after 2026-10-08. They do not cover the Polymarket price window."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a completed-game result table."
+        },
+        "historical_performance": {
+          "allowed": true,
+          "predicate_sql": "as_of_date <= decision_date OR through_date < decision_date",
+          "lag_rule": "A daily row is knowable only after its as-of or through date, which is outside the current price tape."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_team_epm_daily",
+      "source_dataset": "team_epm_daily",
+      "source_key": "dunksandthrees",
+      "layer": "raw_source_parquet",
+      "grain": "Team rating on a fetch date. Starts after the price window.",
+      "description": "Team rating on a fetch date. Starts after the price window.",
+      "primary_key": [
+        "as_of_date",
+        "team_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "fetch_date_after_price_window",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 5,
+      "row_count": 870,
+      "byte_size": 46165,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": {
+          "source": "dunksandthrees",
+          "first_season": 2027,
+          "last_season": 2027,
+          "seasons": 1,
+          "updated": "2026-12-12T12:07:37Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "The stored as-of dates start after 2026-10-08. They do not cover the Polymarket price window."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a completed-game result table."
+        },
+        "historical_performance": {
+          "allowed": true,
+          "predicate_sql": "as_of_date <= decision_date OR through_date < decision_date",
+          "lag_rule": "A daily row is knowable only after its as-of or through date, which is outside the current price tape."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_openrapm",
+      "source_dataset": "openrapm",
+      "source_key": "openrapm",
+      "layer": "raw_source_parquet",
+      "grain": "Player-season OpenRAPM rating. built is a model-version date for the whole history.",
+      "description": "Player-season OpenRAPM rating. built is a model-version date for the whole history.",
+      "primary_key": [
+        "season",
+        "player_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "retrospective_refit_single_built_date",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 5,
+      "row_count": 14361,
+      "byte_size": 635734,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          1997,
+          1998,
+          1999,
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026,
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": {
+          "source": "openrapm",
+          "first_season": 1997,
+          "last_season": 2027,
+          "seasons": 31,
+          "updated": "2026-12-11T12:08:08Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "Same-game results, post-game labels, and season aggregates are not pregame information."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": true,
+          "predicate_sql": "use only as a description of a season already finished before the built or as-of date",
+          "lag_rule": "The publication or built date restates finished seasons. It is not the rating knowable on a game date inside the season."
+        },
+        "historical_performance": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No per-game availability time. A season row used inside that season leaks later games."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_team_openrapm",
+      "source_dataset": "team_openrapm",
+      "source_key": "openrapm",
+      "layer": "raw_source_parquet",
+      "grain": "Latest OpenRAPM team power rating.",
+      "description": "Latest OpenRAPM team power rating.",
+      "primary_key": [
+        "season",
+        "team_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "no_price_window_overlap",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 5,
+      "row_count": 30,
+      "byte_size": 3113,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": {
+          "source": "openrapm",
+          "first_season": 2027,
+          "last_season": 2027,
+          "seasons": 1,
+          "updated": "2026-12-12T12:07:37Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "The stored as-of dates start after 2026-10-08. They do not cover the Polymarket price window."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a completed-game result table."
+        },
+        "historical_performance": {
+          "allowed": true,
+          "predicate_sql": "as_of_date <= decision_date OR through_date < decision_date",
+          "lag_rule": "A daily row is knowable only after its as-of or through date, which is outside the current price tape."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_team_openrapm_daily",
+      "source_dataset": "team_openrapm_daily",
+      "source_key": "openrapm",
+      "layer": "raw_source_parquet",
+      "grain": "OpenRAPM team power by through_date. Starts after the price window.",
+      "description": "OpenRAPM team power by through_date. Starts after the price window.",
+      "primary_key": [
+        "through_date",
+        "team_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": "pass",
+      "temporal_eligibility": "no_price_window_overlap",
+      "research_approval": "approved",
+      "column_inventory": "dictionary_named",
+      "batch": 5,
+      "row_count": 900,
+      "byte_size": 15521,
+      "overall_result": "pass",
+      "coverage": {
+        "seasons": [
+          2027
+        ],
+        "missing_season_numbers": [],
+        "game_date_min": null,
+        "game_date_max": null,
+        "metadata": {
+          "source": "openrapm",
+          "first_season": 2027,
+          "last_season": 2027,
+          "seasons": 1,
+          "updated": "2026-12-12T12:07:37Z"
+        }
+      },
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "The stored as-of dates start after 2026-10-08. They do not cover the Polymarket price window."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a completed-game result table."
+        },
+        "historical_performance": {
+          "allowed": true,
+          "predicate_sql": "as_of_date <= decision_date OR through_date < decision_date",
+          "lag_rule": "A daily row is knowable only after its as-of or through date, which is outside the current price tape."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      },
+      "live_or_pregame_approved": false
+    },
+    {
+      "dataset_name": "nba_player_season_stats_per_game",
+      "source_dataset": "player_season_stats_per_game",
+      "source_key": "stats",
+      "layer": "derived_view",
+      "grain": "Publisher SQL projection of player_season_stats. Not a second physical file.",
+      "description": "Derived view. Counting stats are rescaled by the publisher SQL. Rates, gp, and poss are not scaled. A zero denominator stays null.",
+      "primary_key": [
+        "season",
+        "season_type",
+        "player_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": null,
+      "temporal_eligibility": "derived_view_not_a_source_file",
+      "research_approval": "blocked",
+      "column_inventory": "dictionary_named",
+      "batch": null,
+      "row_count": null,
+      "byte_size": null,
+      "overall_result": null,
+      "coverage": null,
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "Same-game results, post-game labels, and season aggregates are not pregame information."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": true,
+          "predicate_sql": "season is complete before the question's as-of date",
+          "lag_rule": "A finished season's aggregate describes games already played. The current season is a running total."
+        },
+        "historical_performance": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No per-game availability time. A season row used inside that season leaks later games."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      }
+    },
+    {
+      "dataset_name": "nba_player_season_stats_per_36",
+      "source_dataset": "player_season_stats_per_36",
+      "source_key": "stats",
+      "layer": "derived_view",
+      "grain": "Publisher SQL projection of player_season_stats. Not a second physical file.",
+      "description": "Derived view. Counting stats are rescaled by the publisher SQL. Rates, gp, and poss are not scaled. A zero denominator stays null.",
+      "primary_key": [
+        "season",
+        "season_type",
+        "player_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": null,
+      "temporal_eligibility": "derived_view_not_a_source_file",
+      "research_approval": "blocked",
+      "column_inventory": "dictionary_named",
+      "batch": null,
+      "row_count": null,
+      "byte_size": null,
+      "overall_result": null,
+      "coverage": null,
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "Same-game results, post-game labels, and season aggregates are not pregame information."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": true,
+          "predicate_sql": "season is complete before the question's as-of date",
+          "lag_rule": "A finished season's aggregate describes games already played. The current season is a running total."
+        },
+        "historical_performance": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No per-game availability time. A season row used inside that season leaks later games."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      }
+    },
+    {
+      "dataset_name": "nba_player_season_stats_per_100",
+      "source_dataset": "player_season_stats_per_100",
+      "source_key": "stats",
+      "layer": "derived_view",
+      "grain": "Publisher SQL projection of player_season_stats. Not a second physical file.",
+      "description": "Derived view. Counting stats are rescaled by the publisher SQL. Rates, gp, and poss are not scaled. A zero denominator stays null.",
+      "primary_key": [
+        "season",
+        "season_type",
+        "player_id"
+      ],
+      "season_partitioned": true,
+      "license_status": "approved",
+      "license_decision_on": "2026-12-12",
+      "data_quality_status": null,
+      "temporal_eligibility": "derived_view_not_a_source_file",
+      "research_approval": "blocked",
+      "column_inventory": "dictionary_named",
+      "batch": null,
+      "row_count": null,
+      "byte_size": null,
+      "overall_result": null,
+      "coverage": null,
+      "uses": {
+        "pregame_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "Same-game results, post-game labels, and season aggregates are not pregame information."
+        },
+        "live_prediction": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No column is an actual event time. Game-clock seconds are not UTC and are not added to scheduled tip."
+        },
+        "postgame_analysis": {
+          "allowed": true,
+          "predicate_sql": "season is complete before the question's as-of date",
+          "lag_rule": "A finished season's aggregate describes games already played. The current season is a running total."
+        },
+        "historical_performance": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "No per-game availability time. A season row used inside that season leaks later games."
+        },
+        "sportsbook_comparison": {
+          "allowed": false,
+          "predicate_sql": null,
+          "lag_rule": "This dataset is not a sportsbook line."
+        }
+      }
+    }
+  ],
+  "historical_validation_note": "Datasets other than injury_report passed historical validation on 2026-12-12. research_approval approved means historical research only. temporal_eligibility does not approve live or pregame use. Verified crosswalk is 2727 with 6 events held out."
+}
