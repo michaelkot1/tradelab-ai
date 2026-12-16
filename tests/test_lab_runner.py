@@ -132,6 +132,16 @@ class MigrationFileTests(unittest.TestCase):
         self.assertEqual(sql.count("research_mode = 'historical'"), 2)
         self.assertNotIn("pregame", sql.lower().replace("-- historical research only", ""))
 
+    def test_dossier_columns_and_outcome_buckets(self) -> None:
+        sql = self.path.read_text(encoding="utf-8")
+        for bucket in ("'in_progress'", "'worked'", "'failed'", "'inconclusive_budget'"):
+            self.assertIn(bucket, sql)
+        for column in ("hypothesis text", "parent_strategy_id uuid", "parent_finding_id uuid"):
+            self.assertIn(column, sql)
+        self.assertIn("CREATE TABLE IF NOT EXISTS lab.agent_calls", sql)
+        for column in ("model text NOT NULL", "prompt_version text NOT NULL", "cost_usd numeric"):
+            self.assertIn(column, sql)
+
 
 if __name__ == "__main__":
     unittest.main()
