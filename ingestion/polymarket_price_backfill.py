@@ -260,11 +260,14 @@ class Backfill:
         summary = {"event_date": event_date, "bucket_seconds": bucket, "market_class": cls, "rows": table.num_rows,
                    "markets": sum(1 for m in markets if m.market_class == cls), "requests": requests, "errors": errors,
                    "fetched_at_utc": now.isoformat()}
-        if errors == 0:
+        if errors:
+            summary["status"] = "incomplete_retry_next_run"
+        elif summary["markets"] == 0:
+            # An empty day and a discovery hiccup look the same; retrying costs one request.
+            summary["status"] = "no_markets_retry_next_run"
+        else:
             _write_atomic(self.unit_path(bucket, cls, event_date), table)
             summary["status"] = "complete"
-        else:
-            summary["status"] = "incomplete_retry_next_run"
         with (self.root / "manifest.jsonl").open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(summary) + "\n")
         log_event(self.logger, "unit_done", **summary)

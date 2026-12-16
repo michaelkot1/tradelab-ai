@@ -119,5 +119,13 @@ class UnitRunTests(unittest.TestCase):
             self.assertFalse(job.unit_path(60, "core", "2026-12-10").exists())
 
 
+    def test_day_without_markets_is_not_marked_done(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            job = bf.Backfill(Path(tmp), FakeClient(), bf.configure_logging(None))
+            summary = job.run_unit([], 60, "core", "2026-12-09", NOW)
+            self.assertEqual(summary["status"], "no_markets_retry_next_run")
+            self.assertFalse(job.unit_path(60, "core", "2026-12-09").exists())
+
+
 if __name__ == "__main__":
     unittest.main()
