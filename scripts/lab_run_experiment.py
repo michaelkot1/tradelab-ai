@@ -20,7 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from lab.contracts import load_spec  # noqa: E402
+from lab import config, store  # noqa: E402
+from lab.contracts import load_spec, run_hash  # noqa: E402
 from lab.runner import DECISIONS, record_decision, run_experiment  # noqa: E402
 
 
@@ -78,7 +79,31 @@ def main() -> int:
     decide.add_argument("decision", choices=DECISIONS)
     decide.add_argument("--by", required=True, dest="decided_by")
     decide.add_argument("--note")
+    imp = sub.add_parser("import-local", help="Store a finished local run in lab.* (for runs made before migration 007)")
+    imp.add_argument("spec", type=Path)
+    finding = sub.add_parser("finding", help="Record a finding and close the strategy")
+    finding.add_argument("spec", type=Path)
+    finding.add_argument("outcome", choices=store.FINDING_OUTCOMES)
+    finding.add_argument("--lesson", required=True)
+    finding.add_argument("--by", required=True, dest="actor")
+    finding.add_argument("--tag", action="append", default=[])
     args = parser.parse_args()
+
+    if args.command in {"import-local", "finding"}:
+        strategy, experiment = load_spec(args.spec)
+        pointer = config.lab_output_root() / "by_spec" / f"{run_hash(strategy, experiment)}.json"
+        if not pointer.exists():
+            print(f"No completed local run for {args.spec}.")
+            return 1
+        saved = json.loads(pointer.read_text(encoding="utf-8"))
+        if args.command == "import-local":
+            stored = store.import_local_run(strategy, experiment, Path(saved["artifact_root"]))
+            print(f"run {saved['run_id']}: {'imported' if stored else 'already in lab.model_runs'}")
+        else:
+            finding_id = store.record_finding(strategy, args.outcome, args.lesson, actor=args.actor,
+                                              tags=args.tag, run_ids=[saved["run_id"]])
+            print(f"finding {finding_id} recorded; strategy closed as {args.outcome}")
+        return 0
 
     if args.command == "decide":
         print(json.dumps(record_decision(args.run_id, args.decision, args.decided_by, args.note), indent=2))

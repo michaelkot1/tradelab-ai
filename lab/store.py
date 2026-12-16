@@ -9,7 +9,8 @@ from __future__ import annotations
 
 import json
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any
 
 from psycopg2.extras import Json, RealDictCursor
@@ -183,3 +184,92 @@ def record_decision_in_db(run_id: str, decision: str, decided_by: str, note: str
 
 def new_run_id() -> str:
     return str(uuid.uuid4())
+
+
+FINDING_OUTCOMES = ("worked", "failed", "infeasible", "inconclusive_budget", "inconclusive_data", "inconclusive_power")
+
+
+def import_local_run(strategy: StrategySpec, experiment: ExperimentSpec, run_dir: Path) -> bool:
+    """Persist a run that finished before the lab schema existed. Returns False if already stored."""
+
+    report_path = run_dir / "report.json"
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    if report.get("run_hash") != compute_run_hash(strategy, experiment):
+        raise ValueError(f"{run_dir} was produced by different specs.")
+    run_id = report["run_id"]
+    connection = _connection(readonly=True)
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT 1 FROM lab.model_runs WHERE run_id = %s", (run_id,))
+            if cursor.fetchone():
+                return False
+    finally:
+        connection.close()
+    gates = report["gates"]
+    status = "gate_failed" if any(g.get("status") == "failed" for g in gates) else "completed"
+    import hashlib
+
+    manifest = list(report.get("artifacts") or []) + [{
+        "path": "report.json", "sha256": hashlib.sha256(report_path.read_bytes()).hexdigest(),
+        "bytes": report_path.stat().st_size,
+    }]
+    mtimes = [f.stat().st_mtime for f in run_dir.rglob("*") if f.is_file()]
+    persist_run(
+        strategy=strategy, experiment=experiment, run_id=run_id, status=status, report=report, gates=gates,
+        manifest=manifest, artifact_root=str(run_dir), research_experiment_id=report.get("research_experiment_id"),
+        started_at=datetime.fromtimestamp(min(mtimes), timezone.utc),
+        finished_at=datetime.fromtimestamp(max(mtimes), timezone.utc),
+    )
+    return True
+
+
+def record_finding(
+    strategy: StrategySpec,
+    outcome: str,
+    lesson: str,
+    *,
+    actor: str,
+    tags: list[str] | None = None,
+    run_ids: list[str] | None = None,
+) -> str:
+    """Write a finding, close the strategy with that outcome, and log the transition."""
+
+    if outcome not in FINDING_OUTCOMES:
+        raise ValueError(f"outcome must be one of {', '.join(FINDING_OUTCOMES)}.")
+    if not lesson.strip():
+        raise ValueError("lesson is required.")
+    if not actor.strip():
+        raise ValueError("actor is required.")
+    connection = _connection()
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "SELECT s.strategy_id::text, s.stage FROM lab.strategy_specs ss JOIN lab.strategies s USING (strategy_id) "
+                "WHERE ss.spec_hash = %s",
+                (strategy.spec_hash,),
+            )
+            row = cursor.fetchone()
+            if row is None:
+                raise ValueError("No stored strategy for this spec. Import or run it first.")
+            strategy_id, stage = row
+            cursor.execute(
+                "INSERT INTO lab.findings (strategy_id, outcome, lesson, tags, run_ids) VALUES (%s, %s, %s, %s, %s::uuid[]) "
+                "RETURNING finding_id::text",
+                (strategy_id, outcome, lesson.strip(), tags or [], run_ids or []),
+            )
+            finding_id = cursor.fetchone()[0]
+            cursor.execute(
+                "UPDATE lab.strategies SET outcome = %s, stage = 'closed', updated_at = now() WHERE strategy_id = %s",
+                (outcome, strategy_id),
+            )
+            cursor.execute(
+                "INSERT INTO lab.stage_transitions (strategy_id, from_stage, to_stage, actor, reason) VALUES (%s, %s, 'closed', %s, %s)",
+                (strategy_id, stage, actor.strip(), f"Finding recorded: {outcome}."),
+            )
+        connection.commit()
+        return finding_id
+    except Exception:
+        connection.rollback()
+        raise
+    finally:
+        connection.close()

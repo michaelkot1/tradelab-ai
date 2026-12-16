@@ -111,6 +111,18 @@ class RunnerTests(unittest.TestCase):
             record_decision("../../etc", "approved", "michael")
 
 
+class FindingValidationTests(unittest.TestCase):
+    def test_bad_outcome_and_empty_lesson_rejected_before_db(self) -> None:
+        from lab import store
+
+        with self.assertRaises(ValueError):
+            store.record_finding(None, "approved", "lesson", actor="michael")  # type: ignore[arg-type]
+        with self.assertRaises(ValueError):
+            store.record_finding(None, "failed", "  ", actor="michael")  # type: ignore[arg-type]
+        with self.assertRaises(ValueError):
+            store.record_finding(None, "failed", "lesson", actor=" ")  # type: ignore[arg-type]
+
+
 class MigrationFileTests(unittest.TestCase):
     path = Path(__file__).resolve().parent.parent / "db" / "migrations" / "007_lab_schema.sql"
 
