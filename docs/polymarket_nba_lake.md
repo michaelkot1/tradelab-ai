@@ -1,5 +1,7 @@
 # Polymarket NBA Parquet lake
 
+> Agents should query `polymarket.prices`, `polymarket.trades`, `polymarket.events`, and `polymarket.markets` through `query.research.ResearchCatalog`. The `gs://` paths below are the storage layout, not the research interface. See [../../docs/research/research_access_layer.md](../../docs/research/research_access_layer.md). The original `prices` and `trades` views remain.
+
 Historical Polymarket NBA prices and trades for the pinned Hugging Face revision live in versioned Parquet files. DuckDB reads them through stable views. PostgreSQL keeps events, markets, import metadata, and the lake file manifests.
 
 PostgreSQL no longer stores the price and trade rows. `raw.polymarket_nba_prices` and `raw.polymarket_nba_trades`, and their monthly partitions, were dropped without `CASCADE` after the Cloud Storage copy was validated. Events, markets, and the lake manifests remain. The local Parquet revision under `~/.tradelab/lake/` is a temporary backup and was not deleted.

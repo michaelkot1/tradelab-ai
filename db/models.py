@@ -213,3 +213,67 @@ class SchemaMigration(Base):
     version: Mapped[str] = mapped_column(Text, primary_key=True)
     applied_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     checksum: Mapped[str] = mapped_column(Text, nullable=False)
+
+
+class ResearchExperiment(Base):
+    """One historical research run. Result rows are never stored here."""
+
+    __tablename__ = "research_experiments"
+    __table_args__ = {"schema": "raw"}
+
+    experiment_id: Mapped[str] = mapped_column(Text, primary_key=True)
+    agent_id: Mapped[str] = mapped_column(Text, nullable=False)
+    objective: Mapped[str] = mapped_column(Text, nullable=False)
+    hypothesis: Mapped[str | None] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(Text, nullable=False)
+    research_mode: Mapped[str] = mapped_column(Text, nullable=False)
+    prediction_cutoff_time: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    crosswalk_audit_id: Mapped[str | None] = mapped_column(Text)
+    tags: Mapped[list[str] | None] = mapped_column(ARRAY(Text))
+    metadata_json: Mapped[dict[str, Any]] = mapped_column("metadata", JSONB, nullable=False)
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    notes: Mapped[str | None] = mapped_column(Text)
+
+
+class ResearchStep(Base):
+    """One recorded step. Parameter VALUES and result rows are never stored."""
+
+    __tablename__ = "research_steps"
+    __table_args__ = (
+        UniqueConstraint("experiment_id", "step_index"),
+        {"schema": "raw"},
+    )
+
+    step_id: Mapped[str] = mapped_column(Text, primary_key=True)
+    experiment_id: Mapped[str] = mapped_column(ForeignKey("raw.research_experiments.experiment_id"), nullable=False)
+    step_index: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    parent_step_id: Mapped[str | None] = mapped_column(Text)
+    step_type: Mapped[str] = mapped_column(Text, nullable=False)
+    execution_status: Mapped[str] = mapped_column(Text, nullable=False)
+    sql_text: Mapped[str | None] = mapped_column(Text)
+    transformation_ref: Mapped[str | None] = mapped_column(Text)
+    sql_sha256: Mapped[str | None] = mapped_column(Text)
+    parameter_manifest: Mapped[list[Any]] = mapped_column(JSONB, nullable=False)
+    dataset_names: Mapped[list[str] | None] = mapped_column(ARRAY(Text))
+    source_revisions: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    curated_revisions: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    crosswalk_revision: Mapped[str | None] = mapped_column(Text)
+    prediction_cutoff_time: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    research_mode_requested: Mapped[str | None] = mapped_column(Text)
+    validation_results: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    temporal_eligibility: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    runtime_seconds: Mapped[float | None] = mapped_column(Double)
+    row_count: Mapped[int | None] = mapped_column(BigInteger)
+    truncated: Mapped[bool | None] = mapped_column(Boolean)
+    warnings: Mapped[list[Any]] = mapped_column(JSONB, nullable=False)
+    error_class: Mapped[str | None] = mapped_column(Text)
+    error_message: Mapped[str | None] = mapped_column(Text)
+    output_ref: Mapped[str | None] = mapped_column(Text)
+    output_format: Mapped[str | None] = mapped_column(Text)
+    output_sha256: Mapped[str | None] = mapped_column(Text)
+    output_size_bytes: Mapped[int | None] = mapped_column(BigInteger)
+    output_row_count: Mapped[int | None] = mapped_column(BigInteger)
+    result_fingerprint_sha256: Mapped[str | None] = mapped_column(Text)
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

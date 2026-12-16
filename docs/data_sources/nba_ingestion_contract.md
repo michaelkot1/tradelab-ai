@@ -1,5 +1,7 @@
 # NBA data contract
 
+> Query this lake through `query.research.ResearchCatalog`. Do not open the GCS paths below or attach PostgreSQL yourself. See [../../../docs/research/research_access_layer.md](../../../docs/research/research_access_layer.md).
+
 **Status:** ingested 2026-12-12 under the rules below. Raw bytes stay immutable. Research approval stays blocked until an explicit approval row is recorded.
 
 This contract is the canonical shape for the NBA lake. It defines paths, PostgreSQL metadata, field semantics, timestamp rules, the NBA–Polymarket game crosswalk, validation gates, and the catalog future agents must read.

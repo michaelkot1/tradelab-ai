@@ -4,3 +4,10 @@ polars>=1.38
 duckdb>=2.0
 SQLAlchemy>=2.0
 requests>=2.32
+
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.5
+xgboost>=2.1
+pydantic>=2.8
+joblib>=1.4

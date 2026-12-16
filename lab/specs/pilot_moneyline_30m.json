@@ -1,0 +1,94 @@
+{
+  "strategy": {
+    "title": "Pilot: fundamentals vs Polymarket moneyline at 30 minutes",
+    "hypothesis": "Using only information published before the cutoff, a model can estimate the home team's win probability better than the Polymarket moneyline price 30 minutes before scheduled start.",
+    "market": "polymarket_moneyline",
+    "cohort": "verified_games",
+    "target": "home_win",
+    "prediction_offset_minutes": 30,
+    "max_price_age_minutes": 60,
+    "edge_definition": "Model home-win probability minus market home-win probability at the cutoff. Bet the side the model favors relative to the market.",
+    "confidence_tiers": {
+      "low_edge": 0.03,
+      "medium_edge": 0.05,
+      "high_edge": 0.08,
+      "low_stake_min": 100,
+      "low_stake_max": 200,
+      "medium_stake_min": 500,
+      "medium_stake_max": 750,
+      "high_stake": 1000
+    }
+  },
+  "experiment": {
+    "name": "pilot-fundamentals-vs-market-30m-v1",
+    "features": [
+      {
+        "template": "team_form_rolling",
+        "params": {
+          "window": 10
+        }
+      },
+      {
+        "template": "rest_and_schedule"
+      },
+      {
+        "template": "season_to_date_record"
+      },
+      {
+        "template": "injury_report_counts"
+      }
+    ],
+    "models": [
+      {
+        "name": "logistic_fundamentals",
+        "family": "logistic",
+        "include_market_feature": false,
+        "grid": {
+          "C": [
+            0.05,
+            0.3,
+            1.0
+          ]
+        }
+      },
+      {
+        "name": "logistic_with_market",
+        "family": "logistic",
+        "include_market_feature": true,
+        "grid": {
+          "C": [
+            0.05,
+            0.3,
+            1.0
+          ]
+        }
+      },
+      {
+        "name": "xgboost_with_market",
+        "family": "xgboost",
+        "include_market_feature": true,
+        "grid": {
+          "max_depth": [
+            2,
+            3
+          ],
+          "n_estimators": [
+            100,
+            250
+          ],
+          "learning_rate": [
+            0.03
+          ]
+        }
+      }
+    ],
+    "validation": {
+      "min_train_games": 400,
+      "test_fold_days": 30
+    },
+    "holdout_months": 5,
+    "trial_budget": 20,
+    "seed": 20260101,
+    "bootstrap_samples": 2000
+  }
+}

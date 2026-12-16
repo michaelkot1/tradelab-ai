@@ -1,3 +1,4 @@
+-- Prefer query.research.ResearchCatalog. prices and trades remain valid view names.
 -- Example queries for the Hugging Face Polymarket NBA dataset.
 --
 -- Source: https://huggingface.co/datasets/epinnock/polymarket-nba

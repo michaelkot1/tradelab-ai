@@ -1,5 +1,7 @@
 # Hugging Face Polymarket NBA ingestion
 
+> After import, query prices and trades through `query.research.ResearchCatalog`, not from the dropped PostgreSQL price tables. See [../../docs/research/research_access_layer.md](../../docs/research/research_access_layer.md).
+
 This document describes the raw landing import of the public Hugging Face dataset
 [epinnock/polymarket-nba](https://huggingface.co/datasets/epinnock/polymarket-nba)
 into the local TradeLab PostgreSQL database.

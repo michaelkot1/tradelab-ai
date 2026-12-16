@@ -1,5 +1,7 @@
 # NBA ingestion report
 
+> Query these datasets through `query.research.ResearchCatalog`. The paths below are provenance, not the agent interface. See [../../../docs/research/research_access_layer.md](../../../docs/research/research_access_layer.md).
+
 Source revision `dbc0914750120ff21dae42519694eaf324f043c7d620b3eeb4493a2f55e36f0f`.
 GitHub commit `5e0a8663478472ab24268056bd651e32c978e1fa` (2026-12-04T13:17:15Z).
 metadata.json SHA-256 `70461cfe6ab4bccf3a9373701963573758b924593a2acf1afc114bd4061d34d6`.

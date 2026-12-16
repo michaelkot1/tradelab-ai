@@ -2,6 +2,8 @@
 
 Local research database and ingestion tools for historical prediction-market data.
 
+Agents should query NBA and Polymarket data through `query.research.ResearchCatalog` or a reusable `query.session.ResearchSession`, not by opening GCS paths or attaching PostgreSQL themselves. Prefer a session for repeated queries (lazy GCS, one DuckDB connection). Opt-in experiment provenance is in `query.provenance_store`. See [../docs/research/research_access_layer.md](../docs/research/research_access_layer.md), [../docs/research/agent_usage.md](../docs/research/agent_usage.md), and the end-to-end demo `scripts/research_workflow_demo.py`. Crosswalk exceptions that stay out of verified queries are documented in [../docs/data_sources/nba_crosswalk_exceptions.md](../docs/data_sources/nba_crosswalk_exceptions.md).
+
 ## PostgreSQL
 
 The local database runs from `compose.yaml`.

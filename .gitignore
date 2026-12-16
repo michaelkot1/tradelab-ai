@@ -6,3 +6,13 @@ __pycache__/
 .venv/
 *.log
 .DS_Store
+
+# Local research experiment outputs (never the lake)
+research-outputs/
+
+
+# Generated audit dumps (hundreds of MB; regenerate with historical_price_audit/run_audit.py)
+historical_price_audit/output/
+
+# Empty stray file
+polymarket_data_explorer

@@ -1,3 +1,4 @@
+-- Prefer query.research.ResearchCatalog and docs/research/agent_usage.md.
 -- NBA research examples. Open query.catalog.connect(), then query.attach_nba_views().
 -- Connections are in-memory and read-only. These queries do not fill nulls,
 -- cast identifiers, or turn game-clock seconds into UTC timestamps.
