@@ -111,6 +111,18 @@ class RunnerTests(unittest.TestCase):
             record_decision("../../etc", "approved", "michael")
 
 
+class FindingValidationTests(unittest.TestCase):
+    def test_bad_outcome_and_empty_lesson_rejected_before_db(self) -> None:
+        from lab import store
+
+        with self.assertRaises(ValueError):
+            store.record_finding(None, "approved", "lesson", actor="michael")  # type: ignore[arg-type]
+        with self.assertRaises(ValueError):
+            store.record_finding(None, "failed", "  ", actor="michael")  # type: ignore[arg-type]
+        with self.assertRaises(ValueError):
+            store.record_finding(None, "failed", "lesson", actor=" ")  # type: ignore[arg-type]
+
+
 class MigrationFileTests(unittest.TestCase):
     path = Path(__file__).resolve().parent.parent / "db" / "migrations" / "007_lab_schema.sql"
 
@@ -131,6 +143,16 @@ class MigrationFileTests(unittest.TestCase):
         sql = self.path.read_text(encoding="utf-8")
         self.assertEqual(sql.count("research_mode = 'historical'"), 2)
         self.assertNotIn("pregame", sql.lower().replace("-- historical research only", ""))
+
+    def test_dossier_columns_and_outcome_buckets(self) -> None:
+        sql = self.path.read_text(encoding="utf-8")
+        for bucket in ("'in_progress'", "'worked'", "'failed'", "'inconclusive_budget'"):
+            self.assertIn(bucket, sql)
+        for column in ("hypothesis text", "parent_strategy_id uuid", "parent_finding_id uuid"):
+            self.assertIn(column, sql)
+        self.assertIn("CREATE TABLE IF NOT EXISTS lab.agent_calls", sql)
+        for column in ("model text NOT NULL", "prompt_version text NOT NULL", "cost_usd numeric"):
+            self.assertIn(column, sql)
 
 
 if __name__ == "__main__":
